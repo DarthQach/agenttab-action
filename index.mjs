@@ -46,8 +46,28 @@ export function parseJUnit(xml) {
   return tests;
 }
 
+// Glob to RegExp: a double star followed by a slash matches zero or more folders; a double star matches anything; a single star matches anything but a slash.
+export function globToRegExp(pattern) {
+  let re = "";
+  for (let i = 0; i < pattern.length; i++) {
+    const ch = pattern[i];
+    if (ch === "*" && pattern[i + 1] === "*") {
+      if (pattern[i + 2] === "/") {
+        re += "(?:.*/)?";
+        i += 2;
+      } else {
+        re += ".*";
+        i += 1;
+      }
+    } else if (ch === "*") re += "[^/]*";
+    else if (ch === "?") re += "[^/]";
+    else re += ch.replace(/[.+^${}()|[\]\\]/g, "\\$&");
+  }
+  return new RegExp(`^${re}$`);
+}
+
 function findFiles(pattern, dir = process.cwd()) {
-  const re = new RegExp(`^${pattern.split("**").map((p) => p.split("*").map((s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join("[^/]*")).join(".*").replace(/^\.\*\//, "(?:.*/)?")}$`);
+  const re = globToRegExp(pattern);
   const outFiles = [];
   const walk = (d, depth) => {
     if (depth > 8) return;
