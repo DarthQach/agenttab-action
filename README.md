@@ -1,3 +1,5 @@
+> **Moved.** AgentTab is now **MinuteTab**. Use [`DarthQach/minutetab-action@v1`](https://github.com/DarthQach/minutetab-action) and see https://minutetab.app. This `v1` keeps working for now; it will stop when the old address `agenttab.vicatechnologies.com` is retired.
+
 # AgentTab drop-in step
 
 Runs only the tests a change affects and keeps quarantined flaky tests from failing your build. It authenticates with GitHub's own OIDC token, so there is no secret to add. If AgentTab can't be reached within 10 seconds, your tests run as usual.
